@@ -1,0 +1,238 @@
+//Form principal 
+package bibliosystem;
+//import sirve para usar una clase que esta en otro paquete, se habilita el uso de la clase
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class BIBLIOSYSTEM {
+    
+        Scanner r = new Scanner(System.in);
+         /*
+        ArrayList porque crece solo, en cambio con una lista normal que tiene 
+        tamaño fijo y que necesita un contador, tiene límite
+        */
+        //objeto público por eso el static porque si no en el main no reconoce cuentas
+       public static  ArrayList<cuenta> cuentas = new ArrayList<>();
+
+    public static void main(String[] args) {
+       
+        
+        cuenta admin = new cuenta("admin","Administrador","---","admin","admin");
+        cuentas.add(admin);
+    }
+    
+}
+
+//Form cuenta
+package bibliosystem;
+
+
+public class cuenta {
+    private String usuario;
+    private String nombre;
+    private String carrera;
+    private String contra;
+    private String rol;
+    
+     public cuenta(String usuario, String nombre, String carrera, String contraseña, String rol) {
+        this.usuario = usuario;
+        this.nombre = nombre;
+        this.carrera = carrera;
+        this.contra = contraseña;
+        this.rol = rol;
+    }
+     
+    public String getUsuario() {
+    return usuario;
+}
+
+    public String getNombre() {
+    return nombre;
+}
+
+    public String getCarrera() {
+    return carrera;
+}
+
+    public String getContra() {
+    return contra;
+}
+
+    public String getRol() {
+    return rol;
+}
+}
+
+//jframe form login
+package bibliosystem;
+import javax.swing.JOptionPane;
+
+public class login extends javax.swing.JFrame {
+    
+    
+       private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(login.class.getName());
+
+    public login() {
+        initComponents();
+        
+    }
+
+    
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">                          
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        USUARIO = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        CONTRA = new javax.swing.JPasswordField();
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBackground(new java.awt.Color(153, 204, 255));
+        jPanel1.setForeground(new java.awt.Color(204, 255, 204));
+        jPanel1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel1.setName(""); // NOI18N
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        jLabel1.setText("Usuario:");
+
+        USUARIO.setName("USUARIO"); // NOI18N
+        USUARIO.addActionListener(this::USUARIOActionPerformed);
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        jLabel2.setText("Contraseña:");
+
+        jButton1.setText("Iniciar sesión");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+
+        jButton2.setText("crear usuario");
+
+        jButton3.setText("salir");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(170, 170, 170)
+                        .addComponent(jLabel1))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(67, 67, 67)
+                        .addComponent(USUARIO, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(162, 162, 162)
+                        .addComponent(jLabel2))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(67, 67, 67)
+                        .addComponent(CONTRA, javax.swing.GroupLayout.PREFERRED_SIZE, 249, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(38, 38, 38)
+                        .addComponent(jButton1)
+                        .addGap(31, 31, 31)
+                        .addComponent(jButton2)
+                        .addGap(29, 29, 29)
+                        .addComponent(jButton3)))
+                .addContainerGap(49, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(75, 75, 75)
+                .addComponent(jLabel1)
+                .addGap(12, 12, 12)
+                .addComponent(USUARIO, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jLabel2)
+                .addGap(6, 6, 6)
+                .addComponent(CONTRA, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton1)
+                    .addComponent(jButton2)
+                    .addComponent(jButton3))
+                .addContainerGap(121, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
+        );
+
+        pack();
+    }// </editor-fold>                        
+
+    private void USUARIOActionPerformed(java.awt.event.ActionEvent evt) {                                        
+        
+    }                                       
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        System.exit(0);
+        
+    }                                        
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {                                         
+        
+        
+        String usuario = USUARIO.getText();
+        String contra = CONTRA.getText();
+        
+        for(cuenta c : BIBLIOSYSTEM.cuentas){
+
+        if(c.getUsuario().equals(usuario) && c.getContra().equals(contra)){
+
+            if(c.getRol().equals("admin")){
+                JOptionPane.showMessageDialog(this,"Bienvenido Administrador");
+                new inicio().setVisible(true);
+                this.dispose();
+            }
+
+            if(c.getRol().equals("operador")){
+                JOptionPane.showMessageDialog(this,"Bienvenido Operador");
+            }
+
+            if(c.getRol().equals("estudiante")){
+                JOptionPane.showMessageDialog(this,"Bienvenido Estudiante");
+            }
+
+        }
+        
+       } 
+        
+    }                                        
+
+  public static void main(String args[]) {
+       
+        java.awt.EventQueue.invokeLater(() -> new login().setVisible(true));
+    }
+
+    // Variables declaration - do not modify                     
+    private javax.swing.JPasswordField CONTRA;
+    private javax.swing.JTextField USUARIO;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel jPanel1;
+    // End of variables declaration                   
+}
+
+
